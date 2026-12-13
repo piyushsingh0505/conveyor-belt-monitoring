@@ -1,0 +1,5 @@
+path: /Users/piyushsingh/Downloads/conveyor_monitor/dataset
+train: images/train
+val: images/val
+names:
+  0: object

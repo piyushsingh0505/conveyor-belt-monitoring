@@ -1,0 +1,26 @@
+{
+  "splits": {
+    "train": {
+      "images": 259,
+      "empty": 259,
+      "missing": 0,
+      "invalid": 0,
+      "labeled": 0
+    },
+    "val": {
+      "images": 66,
+      "empty": 66,
+      "missing": 0,
+      "invalid": 0,
+      "labeled": 0
+    }
+  },
+  "totals": {
+    "images": 325,
+    "empty": 325,
+    "missing": 0,
+    "invalid": 0,
+    "labeled": 0
+  },
+  "errors": []
+}

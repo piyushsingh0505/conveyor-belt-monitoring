@@ -1,0 +1,49 @@
+# Calibration:
+# Measure a known distance on the belt in the same plane as the objects.
+# pixels_per_meter = measured_pixel_distance / known_distance_in_meters
+pixels_per_meter: 500.0
+
+# Set to null to use the full frame, or [x1, y1, x2, y2] in pixel coordinates.
+# This ROI should contain only visible conveyor-belt texture, not objects.
+belt_roi: null
+
+# Counting line position along the automatically selected movement axis.
+count_line_position: 0.50
+
+# Infer horizontal/vertical orientation and travel direction from tracked motion.
+count_line_orientation: "vertical"
+travel_direction: "right_to_left"
+
+# Detection settings.
+model: "yolo11n.pt"
+tracker: "bytetrack_conveyor.yaml"
+confidence: 0.15
+iou: 0.50
+image_size: 1280
+device: "mps"   # On Apple Silicon try "mps"; use "cpu" if unsupported/unstable.
+
+# Belt-speed smoothing and quality controls.
+speed_smoothing: 0.35
+object_speed_smoothing: 0.35
+min_object_displacement_px: 2.0
+max_object_speed_mps: 8.0
+max_belt_speed_mps: 5.0
+
+# Optical-flow settings.
+flow_max_corners: 250
+flow_quality_level: 0.01
+flow_min_distance: 7
+flow_min_points: 8
+
+# Optional class filtering:
+# null = all detected COCO classes; e.g. [39] filters bottles, [41] cups.
+classes: null
+
+# Output.
+output_dir: "output"
+save_annotated_video: false
+save_csv: false
+save_summary: false
+display: true
+display_scale: 1.35
+loop_video: true
